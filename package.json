@@ -1,0 +1,50 @@
+{
+  "name": "dsh-python-deps",
+  "version": "0.1.0",
+  "description": "Manage extra Python packages for DSH's bundled Python runtime, with a blocking global-versus-project install prompt.",
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "lib",
+    "locale/*.json",
+    "icon.svg",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "license": "MIT",
+  "author": "dsh-python-deps contributors",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "python",
+    "pip",
+    "dependencies"
+  ],
+  "engines": {
+    "dsh": "^0.3.0-rc.3",
+    "node": ">=24"
+  },
+  "scripts": {
+    "check": "node --check index.js && node --check lib/core.js",
+    "test": "node --test --test-isolation=none test/core.test.mjs",
+    "prepack": "npm run check && npm test"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

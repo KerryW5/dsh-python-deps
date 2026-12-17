@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "DSH Python 依赖",
+    "description": "管理 DSH 自带 Python 的额外依赖。Python 报 ModuleNotFoundError 时，python_deps_ask 会阻塞并弹窗：装到 DSH 全局环境（在 DSH home 的 python-tools 持久 overlay 中暂存安装，成功后替换并同步到 runtime 的 site-packages），还是只允许 DS 在当前 workspace 内 pip install。全局安装由宿主进程运行 pip，实时写入后台任务和 pip-install.log，确认框会显示所用备用索引源；成功后把 overlay 的全部发行版及版本快照写入 requirements.txt，再验证运行时版本和原始缺失模块的导入。python_deps_status 检查路径、清单和导入；它不会运行 pip，但导入探测会执行已安装包的顶层代码。加载时会从持久 overlay 刷新活跃副本；这不会自动联网重装缺失或未固定的包。"
+  }
+}

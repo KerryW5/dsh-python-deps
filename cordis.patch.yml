@@ -1,0 +1,7 @@
+# Host-level bundle for the DSH Python dependency workflow.
+# Registers two tools on ctx.tools and refreshes the runtime active copy from
+# the persistent python-tools overlay when the plugin loads.
+- insert:
+    - id: python-deps
+      name: dsh-python-deps
+      config: {}

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Python deps for DSH",
+    "description": "Manage extra Python packages for DSH's bundled Python. When Python raises ModuleNotFoundError, python_deps_ask blocks with a question: install into DSH's global environment (a staged pip install into the persistent python-tools overlay under DSH home, then replace it and sync the runtime's site-packages) or allow the agent to pip install only inside the current workspace. Global installs run pip in the host process, stream to a background job and pip-install.log, and show any alternate index URL in the confirmation. On success the plugin snapshots every distribution and version in the overlay into requirements.txt, then verifies runtime versions and the originally missing imports. python_deps_status checks paths, pins and importability; it never runs pip, but its import probe executes installed packages' import-time code. On load it refreshes the active copy from the persistent overlay; this does not download missing or unpinned packages."
+  }
+}
